@@ -1,0 +1,234 @@
+ // : _selectedIndex == 2
+                    //     // ? Center(child: Text("Favorites Page"))
+                    //     // : Center(child: Text("Cart Page")),
+                    //     ? SingleChildScrollView(
+                    //                 child: Column(
+                    //                   crossAxisAlignment: CrossAxisAlignment.start,
+                    //                   children: [
+                    //                     const Padding(
+                    //                       padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                    //                       child: Text(
+                    //                         '❤️ Your Favourites',
+                    //                         style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    //                       ),
+                    //                     ),
+                    //                     // favouriteProducts.isNotEmpty
+                    //                     //     ? ListView.builder(
+                    //                     //         shrinkWrap: true,
+                    //                     //         physics: NeverScrollableScrollPhysics(),
+                    //                     //         itemCount: favouriteProducts.length,
+                    //                     //         itemBuilder: (context, index) {
+                    //                     //           final product = favouriteProducts[index];
+                    //                     //           return InkWell(
+                    //                     //               // onTap: () {
+                    //                     //               //   // Navigator.pushNamed(context, '/mainproduct', arguments: product['_id']);
+                    //                     //               //   Navigator.pushNamed(
+                    //                     //               //   context,
+                    //                     //               //   '/product',
+                    //                     //               //   arguments: {
+                    //                     //               //     'productId': product['_id'],
+                    //                     //               //     'source': 'favourites',
+                    //                     //               //   },
+                    //                     //               // );
+
+                    //                     //               // },
+
+                    //                     //               onTap: () async {
+                    //                     //                 final result = await Navigator.pushNamed(
+                    //                     //                   context,
+                    //                     //                   '/product',
+                    //                     //                   arguments: {
+                    //                     //                     'productId': product['_id'],
+                    //                     //                     'source': 'favourites',
+                    //                     //                   },
+                    //                     //                 );
+
+                    //                     //                 if (!context.mounted) return;
+
+                    //                     //                 if (result is Map && result['source'] == 'favourites') {
+                    //                     //                   // setState(() {});                         // e.g., re-load favourites
+                    //                     //                   // _favouritesScrollController.animateTo(0, duration: Duration(milliseconds: 300), curve: Curves.easeOut);
+                    //                     //                 }
+                    //                     //               },
+
+
+                    //                     //               borderRadius: BorderRadius.circular(16),
+                    //                     //               child: Ink(
+                    //                     //                 decoration: BoxDecoration(
+                    //                     //                   borderRadius: BorderRadius.circular(16),
+                    //                     //                   color: Colors.white,
+                    //                     //                   boxShadow: const [
+                    //                     //                     BoxShadow(
+                    //                     //                       color: Colors.black26,
+                    //                     //                       blurRadius: 8,
+                    //                     //                       offset: Offset(0, 4),
+                    //                     //                     ),
+                    //                     //                   ],
+                    //                     //                 ),
+                    //                     //                 child: Column(
+                    //                     //                   crossAxisAlignment: CrossAxisAlignment.start,
+                    //                     //                   children: [
+                    //                     //                     // 🖼️ Image
+                    //                     //                     ClipRRect(
+                    //                     //                       borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                    //                     //                       child: Image.network(
+                    //                     //                         'http://10.0.2.2:5001${product['images'][0]}',
+                    //                     //                         height: 140,
+                    //                     //                         width: double.infinity,
+                    //                     //                         fit: BoxFit.cover,
+                    //                     //                       ),
+                    //                     //                     ),
+
+                    //                     //                     // 📛 Name
+                    //                     //                     Padding(
+                    //                     //                       padding: const EdgeInsets.fromLTRB(10, 10, 10, 4),
+                    //                     //                       child: Text(
+                    //                     //                         product['name'],
+                    //                     //                         style: const TextStyle(
+                    //                     //                           fontWeight: FontWeight.w600,
+                    //                     //                           fontSize: 16,
+                    //                     //                         ),
+                    //                     //                         maxLines: 1,
+                    //                     //                         overflow: TextOverflow.ellipsis,
+                    //                     //                       ),
+                    //                     //                     ),
+
+                    //                     //                     // 💰 Price
+                    //                     //                     Padding(
+                    //                     //                       padding: const EdgeInsets.symmetric(horizontal: 10),
+                    //                     //                       child: Row(
+                    //                     //                         children: [
+                    //                     //                           Text(
+                    //                     //                             "₹${(product['actualPrice'] * (1 - product['discountPercentage'] / 100)).toStringAsFixed(2)}",
+                    //                     //                             style: const TextStyle(
+                    //                     //                               fontWeight: FontWeight.bold,
+                    //                     //                               fontSize: 16,
+                    //                     //                               color: Colors.green,
+                    //                     //                             ),
+                    //                     //                           ),
+                    //                     //                           const SizedBox(width: 6),
+                    //                     //                           Text(
+                    //                     //                             "₹${product['actualPrice'].toStringAsFixed(2)}",
+                    //                     //                             style: const TextStyle(
+                    //                     //                               fontSize: 14,
+                    //                     //                               color: Colors.grey,
+                    //                     //                               decoration: TextDecoration.lineThrough,
+                    //                     //                             ),
+                    //                     //                           ),
+                    //                     //                         ],
+                    //                     //                       ),
+                    //                     //                     ),
+
+                    //                     //                     // ❤️ + Discount
+                    //                     //                     Padding(
+                    //                     //                       padding: const EdgeInsets.only(left: 10, right: 10, top: 40),
+                    //                     //                       child: Row(
+                    //                     //                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //                     //                         children: [
+                    //                     //                           // 🔻 Discount
+                    //                     //                           Container(
+                    //                     //                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    //                     //                             decoration: BoxDecoration(
+                    //                     //                               color: const Color(0xFFFFEBEE),
+                    //                     //                               borderRadius: BorderRadius.circular(12),
+                    //                     //                             ),
+                    //                     //                             child: Text(
+                    //                     //                               "${product['discountPercentage']}% OFF",
+                    //                     //                               style: const TextStyle(
+                    //                     //                                 fontSize: 13,
+                    //                     //                                 fontWeight: FontWeight.w600,
+                    //                     //                                 color: Colors.red,
+                    //                     //                               ),
+                    //                     //                             ),
+                    //                     //                           ),
+
+                    //                     //                           // ❤️ Favourite button
+                    //                     //                           Container(
+                    //                     //                             width: 28,
+                    //                     //                             height: 28,
+                    //                     //                             decoration: const BoxDecoration(
+                    //                     //                               color: Colors.white,
+                    //                     //                               shape: BoxShape.circle,
+                    //                     //                               boxShadow: [
+                    //                     //                                 BoxShadow(
+                    //                     //                                   color: Colors.black12,
+                    //                     //                                   blurRadius: 4,
+                    //                     //                                 )
+                    //                     //                               ],
+                    //                     //                             ),
+                    //                     //                             child: IconButton(
+                    //                     //                               icon: Icon(
+                    //                     //                                 favouriteProductIds.contains(product['_id'])
+                    //                     //                                     ? Icons.favorite
+                    //                     //                                     : Icons.favorite_border,
+                    //                     //                                 color: Colors.red,
+                    //                     //                                 size: 25,
+                    //                     //                               ),
+                    //                     //                               padding: EdgeInsets.zero,
+
+                    //                     //                                 onPressed: () async {
+                    //                     //                                     final productId = product['_id'];
+
+                    //                     //                                     if (favouriteProductIds.contains(productId)) {
+                    //                     //                                       await removeFromFavourites(productId);
+                    //                     //                                     } else {
+                    //                     //                                       await addToFavourites(productId);
+                    //                     //                                     }
+                    //                     //                                   }  
+                    //                     //                             ),
+                    //                     //                           ),
+                    //                     //                         ],
+                    //                     //                       ),
+                    //                     //                     ),
+                    //                     //                   ],
+                    //                     //                 ),
+                    //                     //               ),
+                    //                     //             );
+
+                    //                     //         },
+                    //                     //       )
+                    //                     //     : const Padding(
+                    //                     //         padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 40.0),
+                    //                     //         child: Center(
+                    //                     //           child: Text(
+                    //                     //             '🧐 You have no favourites yet.',
+                    //                     //             style: TextStyle(fontSize: 16, color: Colors.grey),
+                    //                     //           ),
+                    //                     //         ),
+                    //                     //       ),
+
+                    //                     favouriteProducts.isNotEmpty
+                    //                         ? SizedBox(
+                    //                            height: MediaQuery.of(context).size.height * 0.7, // about 70% of screen
+                    //                             child: GridView.builder(
+                    //                              padding: const EdgeInsets.all(16),
+                    //                              itemCount: favouriteProducts.length,
+                    //                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    //                                crossAxisCount: 2,
+                    //                                mainAxisSpacing: 16,
+                    //                                crossAxisSpacing: 16,
+                    //                                childAspectRatio: 0.68,
+                    //                              ),
+                    //                               itemBuilder: (context, index) {
+                    //                                 final product = favouriteProducts[index];
+                    //                                 return _buildProductCard(product, 'favourites');
+                    //                               },
+                    //                             ),
+                    //                           )
+                    //                         : const Padding(
+                    //                             padding: EdgeInsets.symmetric(vertical: 40),
+                    //                             child: Center(
+                    //                              child: Text(
+                    //                                'Favourites',
+                    //                                 style: TextStyle(fontSize: 18, color: Colors.grey),
+                    //                               ),
+                    //                             ),
+                    //                          )
+
+                    //                   ],
+                    //                 ),
+                    //               )
+                    //         : _selectedIndex == 3
+                    //             ? Center(child: Text("Cart Page"))
+                    //             :Container()
+ 
